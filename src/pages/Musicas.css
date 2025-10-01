@@ -1,0 +1,448 @@
+/* Musicas Page Specific Styles */
+.musicas-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Search Section */
+.search-section {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+}
+
+.search-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.search-header h2 {
+  margin: 0 0 10px 0;
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.search-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* Features Info Section */
+.features-info {
+  background: var(--bg-primary);
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border-color);
+}
+
+.features-info h3 {
+  margin: 0 0 20px 0;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  max-width: 100%;
+}
+
+.feature-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent-color);
+}
+
+.feature-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.feature-card h4 {
+  margin: 0 0 10px 0;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Add to Playlist Modal Styles */
+.add-to-playlist-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 400px;
+}
+
+.selected-track-info h4,
+.playlist-selection h4 {
+  margin: 0 0 10px 0;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.track-preview {
+  display: flex;
+  gap: 12px;
+  padding: 15px;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+.track-preview-image {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.track-preview-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-preview-title {
+  margin: 0 0 5px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-preview-artist,
+.track-preview-album {
+  margin: 0 0 3px 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playlist-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.playlist-select {
+  padding: 12px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.playlist-select:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+.no-playlists {
+  margin: 0;
+  padding: 15px;
+  background: var(--bg-secondary);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  text-align: center;
+  font-style: italic;
+}
+
+.create-playlist-btn {
+  align-self: flex-start;
+  padding: 10px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Responsive Design */
+
+/* Otimização para monitores Full HD e maiores */
+@media (min-width: 1920px) {
+  .musicas-content {
+    max-width: 1800px;
+    padding: 0 40px;
+    gap: 40px;
+  }
+
+  .search-section,
+  .features-info {
+    padding: 35px;
+  }
+
+  .search-header h2 {
+    font-size: 32px;
+  }
+
+  .search-header p {
+    font-size: 18px;
+  }
+
+  .features-info h3 {
+    font-size: 28px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .feature-card {
+    padding: 30px;
+  }
+
+  .feature-icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h4 {
+    font-size: 20px;
+  }
+
+  .feature-card p {
+    font-size: 16px;
+  }
+}
+
+/* Otimização para monitores grandes (1600px - 1919px) */
+@media (min-width: 1600px) and (max-width: 1919px) {
+  .musicas-content {
+    max-width: 1500px;
+    padding: 0 30px;
+    gap: 35px;
+  }
+
+  .search-section,
+  .features-info {
+    padding: 30px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+  }
+}
+
+/* Otimização para monitores médios (1200px - 1599px) */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .musicas-content {
+    max-width: 1400px;
+    padding: 0 25px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .musicas-content {
+    max-width: 100%;
+    padding: 0 15px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .musicas-content {
+    gap: 20px;
+    padding: 0 10px;
+  }
+
+  .search-section,
+  .features-info {
+    padding: 20px;
+  }
+
+  .search-header h2 {
+    font-size: 24px;
+  }
+
+  .search-header p {
+    font-size: 14px;
+  }
+
+  .features-info h3 {
+    font-size: 20px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .feature-card {
+    padding: 15px;
+  }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+  }
+
+  .feature-card h4 {
+    font-size: 16px;
+  }
+
+  .feature-card p {
+    font-size: 13px;
+  }
+
+  .add-to-playlist-content {
+    min-width: 300px;
+  }
+
+  .track-preview {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .track-preview-image {
+    align-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .musicas-content {
+    padding: 0 5px;
+  }
+
+  .search-section,
+  .features-info {
+    padding: 15px;
+  }
+
+  .search-header h2 {
+    font-size: 20px;
+  }
+
+  .features-grid {
+    gap: 10px;
+  }
+
+  .feature-card {
+    padding: 12px;
+  }
+
+  .feature-icon {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+
+  .feature-card h4 {
+    font-size: 14px;
+  }
+
+  .feature-card p {
+    font-size: 12px;
+  }
+
+  .add-to-playlist-content {
+    min-width: 280px;
+  }
+
+  .track-preview-title {
+    font-size: 14px;
+  }
+
+  .track-preview-artist,
+  .track-preview-album {
+    font-size: 12px;
+  }
+
+  .playlist-select {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+
+  .create-playlist-btn {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+}
+
+/* Loading and Error States for Music Search Integration */
+.musicas-content .music-search {
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+}
+
+.musicas-content .search-results {
+  margin-top: 20px;
+}
+
+.musicas-content .search-results.loading,
+.musicas-content .search-results.error,
+.musicas-content .search-results.empty {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+/* Custom scrollbar for modal content */
+.add-to-playlist-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.add-to-playlist-content::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+.add-to-playlist-content::-webkit-scrollbar-thumb {
+  background: var(--accent-color);
+  border-radius: 3px;
+}
+
+.add-to-playlist-content::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-hover);
+}

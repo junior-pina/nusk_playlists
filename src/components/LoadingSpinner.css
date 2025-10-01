@@ -1,0 +1,206 @@
+/* Loading Spinner Component Styles */
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Spinner Circle Animation */
+.spinner-circle {
+  position: relative;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-inner {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: currentColor;
+  animation: spin 0.8s linear infinite reverse;
+}
+
+/* Spinner Sizes */
+.spinner-small .spinner-circle {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+}
+
+.spinner-small .spinner-inner {
+  border-width: 2px;
+}
+
+.spinner-medium .spinner-circle {
+  width: 24px;
+  height: 24px;
+  border-width: 3px;
+}
+
+.spinner-medium .spinner-inner {
+  border-width: 3px;
+}
+
+.spinner-large .spinner-circle {
+  width: 40px;
+  height: 40px;
+  border-width: 4px;
+}
+
+.spinner-large .spinner-inner {
+  border-width: 4px;
+}
+
+/* Spinner Colors */
+.spinner-primary {
+  color: #007bff;
+}
+
+.spinner-secondary {
+  color: #6c757d;
+}
+
+.spinner-success {
+  color: #28a745;
+}
+
+.spinner-warning {
+  color: #ffc107;
+}
+
+.spinner-danger {
+  color: #dc3545;
+}
+
+/* Spinner Text */
+.spinner-text {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.spinner-small .spinner-text {
+  font-size: 12px;
+}
+
+.spinner-large .spinner-text {
+  font-size: 16px;
+  margin-top: 8px;
+}
+
+/* Overlay Spinner */
+.spinner-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.spinner-overlay .loading-spinner {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+/* Search Loading Specific */
+.search-loading {
+  margin: 16px 0;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+/* Inline Loading */
+.inline-loading {
+  display: inline-flex;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.inline-loading .spinner-text {
+  margin-top: 0;
+  margin-left: 6px;
+}
+
+/* Animations */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Pulse Animation for Text */
+.spinner-text {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+  .spinner-overlay {
+    background: rgba(0, 0, 0, 0.8);
+  }
+  
+  .spinner-overlay .loading-spinner {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+  }
+  
+  .spinner-text {
+    color: #a0aec0;
+  }
+  
+  .search-loading {
+    background: #2d3748;
+    border-color: #4a5568;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .spinner-overlay .loading-spinner {
+    margin: 20px;
+    padding: 20px;
+  }
+  
+  .spinner-large .spinner-circle {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .spinner-large .spinner-text {
+    font-size: 14px;
+  }
+}

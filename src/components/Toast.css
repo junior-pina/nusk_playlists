@@ -1,0 +1,409 @@
+/* Toast Component Styles */
+
+.toast-container {
+  position: fixed;
+  z-index: 10000;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 400px;
+  width: 100%;
+}
+
+/* Container Positions */
+.toast-container-top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.toast-container-top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.toast-container-bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.toast-container-bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.toast-container-top-center {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast-container-bottom-center {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Toast Base Styles */
+.toast {
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  pointer-events: auto;
+  min-width: 300px;
+  max-width: 400px;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast Visibility States */
+.toast-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-exiting {
+  opacity: 0;
+  transform: translateX(100%);
+}
+
+/* Left Position Animations */
+.toast-top-left,
+.toast-bottom-left {
+  transform: translateX(-100%);
+}
+
+.toast-top-left.toast-visible,
+.toast-bottom-left.toast-visible {
+  transform: translateX(0);
+}
+
+.toast-top-left.toast-exiting,
+.toast-bottom-left.toast-exiting {
+  transform: translateX(-100%);
+}
+
+/* Center Position Animations */
+.toast-top-center,
+.toast-bottom-center {
+  transform: translateY(-100%);
+}
+
+.toast-top-center.toast-visible,
+.toast-bottom-center.toast-visible {
+  transform: translateY(0);
+}
+
+.toast-top-center.toast-exiting {
+  transform: translateY(-100%);
+}
+
+.toast-bottom-center.toast-exiting {
+  transform: translateY(100%);
+}
+
+/* Progress Bar */
+.toast-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.7;
+  width: 100%;
+  transform-origin: left;
+  animation: toastProgress linear forwards;
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Toast Content */
+.toast-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  position: relative;
+}
+
+.toast-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+  color: #1a1a1a;
+}
+
+.toast-message {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #666;
+  word-wrap: break-word;
+}
+
+.toast-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.toast-action {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toast-action.primary {
+  background: #007bff;
+  color: white;
+}
+
+.toast-action.primary:hover {
+  background: #0056b3;
+}
+
+.toast-action.secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.toast-action.secondary:hover {
+  background: #545b62;
+}
+
+.toast-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  color: #999;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.toast-close:hover {
+  background: rgba(0, 0, 0, 0.1);
+  color: #666;
+}
+
+/* Toast Types */
+.toast-success {
+  border-left: 4px solid #28a745;
+  color: #155724;
+}
+
+.toast-success .toast-progress {
+  background: #28a745;
+}
+
+.toast-error {
+  border-left: 4px solid #dc3545;
+  color: #721c24;
+}
+
+.toast-error .toast-progress {
+  background: #dc3545;
+}
+
+.toast-warning {
+  border-left: 4px solid #ffc107;
+  color: #856404;
+}
+
+.toast-warning .toast-progress {
+  background: #ffc107;
+}
+
+.toast-info {
+  border-left: 4px solid #17a2b8;
+  color: #0c5460;
+}
+
+.toast-info .toast-progress {
+  background: #17a2b8;
+}
+
+.toast-loading {
+  border-left: 4px solid #6c757d;
+  color: #495057;
+}
+
+.toast-loading .toast-icon {
+  animation: spin 1s linear infinite;
+}
+
+/* Hover Effects */
+.toast:hover {
+  transform: translateX(0) scale(1.02);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
+}
+
+.toast:hover .toast-progress {
+  animation-play-state: paused;
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+  .toast {
+    background: #2d3748;
+    border-color: #4a5568;
+    color: white;
+  }
+
+  .toast-title {
+    color: #f7fafc;
+  }
+
+  .toast-message {
+    color: #a0aec0;
+  }
+
+  .toast-close {
+    color: #a0aec0;
+  }
+
+  .toast-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f7fafc;
+  }
+
+  .toast-success {
+    color: #9ae6b4;
+  }
+
+  .toast-error {
+    color: #feb2b2;
+  }
+
+  .toast-warning {
+    color: #faf089;
+  }
+
+  .toast-info {
+    color: #90cdf4;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .toast-container {
+    max-width: calc(100vw - 40px);
+    left: 20px !important;
+    right: 20px !important;
+    transform: none !important;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: none;
+    width: 100%;
+  }
+
+  .toast-content {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .toast-icon {
+    font-size: 18px;
+  }
+
+  .toast-title {
+    font-size: 13px;
+  }
+
+  .toast-message {
+    font-size: 12px;
+  }
+
+  .toast-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .toast-action {
+    width: 100%;
+    padding: 8px 12px;
+  }
+}
+
+/* Accessibility */
+.toast:focus-within {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.toast-action:focus,
+.toast-close:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: opacity 0.3s ease;
+  }
+
+  .toast-progress {
+    animation: none;
+    display: none;
+  }
+
+  .toast-loading .toast-icon {
+    animation: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .toast {
+    border-width: 2px;
+    border-left-width: 6px;
+  }
+  
+  .toast-action {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Spin Animation for Loading */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
