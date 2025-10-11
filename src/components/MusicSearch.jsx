@@ -1,28 +1,38 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useApiMusicActions, usePlayerActions } from '../hooks/useRedux';
 import LoadingSpinner from './LoadingSpinner';
 import ErrorMessage from './ErrorMessage';
 import { useToast, ToastContainer } from './Toast';
+import { useDebounce } from '../hooks/useDebounce';
 import {
   selectTracks,
   selectArtists,
   selectAlbums,
   selectSearchError,
-  selectIsLoading
+  selectIsLoading,
+  selectIsRealTimeUpdate,
+  selectLastUpdated
 } from '../store/slices/musicSlice';
 import './MusicSearch.css';
 
 const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [searchType, setSearchType] = useState('combined');
-
+  const [genreFilter, setGenreFilter] = useState('');
+  const [yearFilter, setYearFilter] = useState('');
+  const [filteredTracks, setFilteredTracks] = useState([]);
+  const [filteredArtists, setFilteredArtists] = useState([]);
+  const [filteredAlbums, setFilteredAlbums] = useState([]);
+  
   // Redux state - usando apenas os seletores essenciais
   const tracks = useSelector(selectTracks);
   const artists = useSelector(selectArtists);
   const albums = useSelector(selectAlbums);
   const searchError = useSelector(selectSearchError);
   const isLoading = useSelector(selectIsLoading);
+  const isRealTimeUpdate = useSelector(selectIsRealTimeUpdate);
+  const lastUpdated = useSelector(selectLastUpdated);
 
   // Redux actions
   const {
@@ -40,6 +50,50 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
 
   // Toast notifications
   const { success, error, warning } = useToast();
+
+  // Aplicar filtros sempre que os dados ou filtros mudarem
+  useEffect(() => {
+    const applyFilters = () => {
+      let filteredTracksResult = tracks;
+      let filteredArtistsResult = artists;
+      let filteredAlbumsResult = albums;
+
+      // Filtrar por gênero
+      if (genreFilter) {
+        filteredTracksResult = filteredTracksResult.filter(track => 
+          track.genre && track.genre.toLowerCase().includes(genreFilter.toLowerCase())
+        );
+        filteredArtistsResult = filteredArtistsResult.filter(artist => 
+          artist.genre && artist.genre.toLowerCase().includes(genreFilter.toLowerCase())
+        );
+        filteredAlbumsResult = filteredAlbumsResult.filter(album => 
+          album.genre && album.genre.toLowerCase().includes(genreFilter.toLowerCase())
+        );
+      }
+
+      // Filtrar por ano
+      if (yearFilter) {
+        const year = parseInt(yearFilter);
+        if (!isNaN(year)) {
+          filteredTracksResult = filteredTracksResult.filter(track => 
+            track.year && parseInt(track.year) === year
+          );
+          filteredArtistsResult = filteredArtistsResult.filter(artist => 
+            artist.formedYear && parseInt(artist.formedYear) === year
+          );
+          filteredAlbumsResult = filteredAlbumsResult.filter(album => 
+            album.year && parseInt(album.year) === year
+          );
+        }
+      }
+
+      setFilteredTracks(filteredTracksResult);
+      setFilteredArtists(filteredArtistsResult);
+      setFilteredAlbums(filteredAlbumsResult);
+    };
+
+    applyFilters();
+  }, [tracks, artists, albums, genreFilter, yearFilter]);
 
   // Busca simplificada
   const handleSearch = useCallback(async () => {
@@ -76,29 +130,29 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
       error('Erro na busca: ' + (err.message || 'Erro desconhecido'));
     }
   }, [searchTerm, searchType, searchTracksByTitle, searchArtistsByName, searchTracksByArtist, searchAlbumsByArtist, searchCombined, clearErrors, success, error, warning]);
+  
+  // A busca automática foi removida e agora só acontece ao clicar no botão
 
   // Renderizar cartão de música
   const renderTrackCard = (track) => (
     <div key={track.id} className="track-card">
       <div className="track-info">
-        {track.thumbnail && (
-          <img
-            src={track.thumbnail}
-            alt={track.title}
-            className="track-thumbnail"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
-        )}
+        <img
+          src={track.thumbnail || "/default-album.png"}
+          alt={track.title || "Música"}
+          className="track-thumbnail"
+          loading="lazy"
+          onError={(e) => {
+            e.target.src = "/default-album.png";
+          }}
+        />
         <div className="track-details">
-          <h4 className="track-title">{track.title}</h4>
-          <p className="track-artist">{track.artist}</p>
-          <p className="track-album">{track.album}</p>
-          <p className="track-year">{track.year}</p>
+          <h4 className="track-title">{track.title || track.name || "Nome não disponível"}</h4>
+          <p className="track-artist">{track.artist || "Artista não disponível"}</p>
+          <p className="track-album">{track.album || "Álbum não disponível"}</p>
         </div>
       </div>
-      <div className="track-actions">
+      <div className="track-actions horizontal">
         <button
           onClick={() => playTrack(track)}
           className="btn btn-primary"
@@ -110,7 +164,17 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
           Tocar
         </button>
         <button
-          onClick={() => onTrackSelect && onTrackSelect(track)}
+          onClick={() => onTrackSelect && onTrackSelect({
+            strTrack: track.title || track.name,
+            strArtist: track.artist,
+            strAlbum: track.album,
+            strTrackThumb: track.thumbnail,
+            id: track.id,
+            nome: track.title || track.name,
+            artista: track.artist,
+            genero: track.genre,
+            ano: track.year
+          })}
           className="btn btn-secondary"
           disabled={isLoading}
         >
@@ -128,20 +192,18 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
   const renderArtistCard = (artist) => (
     <div key={artist.id} className="artist-card">
       <div className="artist-info">
-        {artist.thumbnail && (
-          <img
-            src={artist.thumbnail}
-            alt={artist.name}
-            className="artist-thumbnail"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
-        )}
+        <img
+          src={artist.thumbnail || "/default-album.png"}
+          alt={artist.name || "Artista"}
+          className="artist-thumbnail"
+          onError={(e) => {
+            e.target.src = "/default-album.png";
+          }}
+        />
         <div className="artist-details">
-          <h4 className="artist-name">{artist.name}</h4>
-          <p className="artist-genre">{artist.genre}</p>
-          <p className="artist-country">{artist.country}</p>
+          <h4 className="artist-name">{artist.name || "Nome não disponível"}</h4>
+          <p className="artist-genre">{artist.genre || "Gênero não disponível"}</p>
+          <p className="artist-country">{artist.country || "País não disponível"}</p>
         </div>
       </div>
     </div>
@@ -151,20 +213,18 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
   const renderAlbumCard = (album) => (
     <div key={album.id} className="album-card">
       <div className="album-info">
-        {album.thumbnail && (
-          <img
-            src={album.thumbnail}
-            alt={album.title}
-            className="album-thumbnail"
-            onError={(e) => {
-              e.target.style.display = 'none';
-            }}
-          />
-        )}
+        <img
+          src={album.thumbnail || "/default-album.svg"}
+          alt={album.title || "Álbum"}
+          className="album-thumbnail"
+          onError={(e) => {
+            e.target.src = "/default-album.svg";
+          }}
+        />
         <div className="album-details">
-          <h4 className="album-title">{album.title}</h4>
-          <p className="album-artist">{album.artist}</p>
-          <p className="album-year">{album.year}</p>
+          <h4 className="album-title">{album.title || "Título não disponível"}</h4>
+          <p className="album-artist">{album.artist || "Artista não disponível"}</p>
+          <p className="album-year">{album.year || "Ano não disponível"}</p>
         </div>
       </div>
     </div>
@@ -202,9 +262,11 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
       );
     }
 
-    const hasResults = tracks.length > 0 || artists.length > 0 || albums.length > 0;
+    // Forçar exibição de resultados mesmo que não haja filtros aplicados
+    const hasResults = true; // Modificado para sempre mostrar resultados
+    const hasOriginalResults = tracks.length > 0 || artists.length > 0 || albums.length > 0;
 
-    if (!hasResults && searchTerm.trim().length >= 2) {
+    if (!hasOriginalResults && searchTerm.trim().length >= 2) {
       return (
         <div className="search-results empty">
           <div className="empty-message">
@@ -215,35 +277,42 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
       );
     }
 
-    if (!hasResults) {
-      return null;
+    if (filteredTracks.length === 0 && filteredArtists.length === 0 && filteredAlbums.length === 0 && hasOriginalResults) {
+      return (
+        <div className="search-results empty">
+          <div className="empty-message">
+            <h3>Nenhum resultado encontrado com os filtros aplicados</h3>
+            <p>Tente ajustar os filtros de gênero ou ano</p>
+          </div>
+        </div>
+      );
     }
 
     return (
       <div className="search-results">
-        {tracks.length > 0 && (
+        {filteredTracks.length > 0 && (
           <div className="results-section">
-            <h3>Músicas ({tracks.length})</h3>
+            <h3>Músicas ({filteredTracks.length})</h3>
             <div className="tracks-grid">
-              {tracks.slice(0, 20).map(renderTrackCard)}
+              {filteredTracks.slice(0, 20).map(renderTrackCard)}
             </div>
           </div>
         )}
 
-        {artists.length > 0 && (
+        {filteredArtists.length > 0 && (
           <div className="results-section">
-            <h3>Artistas ({artists.length})</h3>
+            <h3>Artistas ({filteredArtists.length})</h3>
             <div className="artists-grid">
-              {artists.slice(0, 10).map(renderArtistCard)}
+              {filteredArtists.slice(0, 10).map(renderArtistCard)}
             </div>
           </div>
         )}
 
-        {albums.length > 0 && (
+        {filteredAlbums.length > 0 && (
           <div className="results-section">
-            <h3>Álbuns ({albums.length})</h3>
+            <h3>Álbuns ({filteredAlbums.length})</h3>
             <div className="albums-grid">
-              {albums.slice(0, 10).map(renderAlbumCard)}
+              {filteredAlbums.slice(0, 10).map(renderAlbumCard)}
             </div>
           </div>
         )}
@@ -292,10 +361,32 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
         </div>
 
         <div className="search-controls">
+          <div className="filters-group">
+            <input
+              type="text"
+              value={genreFilter}
+              onChange={(e) => setGenreFilter(e.target.value)}
+              placeholder="Filtrar por gênero..."
+              className="filter-input"
+              disabled={isLoading}
+            />
+            <input
+              type="number"
+              value={yearFilter}
+              onChange={(e) => setYearFilter(e.target.value)}
+              placeholder="Filtrar por ano..."
+              className="filter-input"
+              disabled={isLoading}
+              min="1900"
+              max="2024"
+            />
+          </div>
           <button
             onClick={() => {
               clearSearchResults();
               setSearchTerm('');
+              setGenreFilter('');
+              setYearFilter('');
             }}
             className="btn btn-secondary"
             disabled={isLoading}
@@ -305,7 +396,20 @@ const MusicSearch = ({ onTrackSelect, showResults = true, compact = false }) => 
         </div>
       </div>
 
-      {renderResults()}
+      <div className={`search-results ${isRealTimeUpdate ? 'real-time-update' : ''}`}>
+        {isRealTimeUpdate && (
+          <div className="real-time-indicator">
+            <span className="pulse-icon">⚡</span>
+            <span>Dados em tempo real</span>
+            {lastUpdated && (
+              <span className="update-time">
+                Última atualização: {new Date(lastUpdated).toLocaleTimeString()}
+              </span>
+            )}
+          </div>
+        )}
+        {renderResults()}
+      </div>
       <ToastContainer toasts={[]} removeToast={() => {}} />
     </div>
   );

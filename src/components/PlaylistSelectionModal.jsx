@@ -23,11 +23,31 @@ const PlaylistSelectionModal = ({
     
     setIsProcessing(true);
     try {
-      await addSongToPlaylist(selectedPlaylistId, selectedTrack);
-      onSelectPlaylist(selectedPlaylistId);
+      // Formatar a música no formato esperado pelo slice
+      const musicaFormatada = {
+        id: selectedTrack.id || Date.now().toString(),
+        title: selectedTrack.title || selectedTrack.strTrack,
+        artist: selectedTrack.artist || selectedTrack.strArtist,
+        genre: selectedTrack.genre || selectedTrack.genero || '',
+        year: selectedTrack.year || selectedTrack.ano || new Date().getFullYear().toString(),
+        album: selectedTrack.album || selectedTrack.strAlbum || '',
+        thumbnail: selectedTrack.thumbnail || selectedTrack.strTrackThumb || '',
+        addedAt: new Date().toISOString()
+      };
+      
+      console.log('Adicionando música à playlist:', musicaFormatada);
+      await addSongToPlaylist(selectedPlaylistId, musicaFormatada);
+      
+      // Mostrar mensagem de sucesso
+      alert('Música adicionada com sucesso!');
+      
+      if (onSelectPlaylist) {
+        onSelectPlaylist(selectedPlaylistId);
+      }
       onClose();
     } catch (error) {
       console.error('Erro ao adicionar música à playlist:', error);
+      alert('Erro ao adicionar música: ' + (error.message || 'Erro desconhecido'));
     } finally {
       setIsProcessing(false);
     }
@@ -79,7 +99,8 @@ const PlaylistSelectionModal = ({
             {selectedTrack && (
               <div className="selected-track-info">
                 <h4>Música Selecionada:</h4>
-                <div className="track-preview">
+                <p style={{ fontWeight: 'bold', marginBottom: '10px', color: '#333' }}>{selectedTrack.strTrack}</p>
+                <div className="track-preview" style={{ background: 'transparent' }}>
                   {selectedTrack.strTrackThumb && (
                     <img 
                       src={selectedTrack.strTrackThumb} 
@@ -108,7 +129,7 @@ const PlaylistSelectionModal = ({
                     >
                       <div className="playlist-info">
                         <h5>{playlist.name}</h5>
-                        <p>{playlist.songs.length} música{playlist.songs.length !== 1 ? 's' : ''}</p>
+                        <p>{playlist.songs && playlist.songs.length ? playlist.songs.length : 0} música{(!playlist.songs || playlist.songs.length !== 1) ? 's' : ''}</p>
                         {playlist.description && (
                           <p className="playlist-description">{playlist.description}</p>
                         )}

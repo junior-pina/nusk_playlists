@@ -1,22 +1,27 @@
 /* Musicas Page Specific Styles */
+
+/* Main Content */
 .musicas-content {
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  max-width: 1600px;
+  gap: 40px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 24px;
+  background: #ffffff;
+  min-height: 100vh;
   width: 100%;
   box-sizing: border-box;
 }
 
 /* Search Section */
 .search-section {
-  background: var(--bg-primary);
-  border-radius: 12px;
-  padding: 25px;
+  background: #5891d3;
+  border-radius: 16px;
+  padding: 30px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--border-color);
+  border: 2px solid #ffffff;
+  margin-bottom: 20px;
 }
 
 .search-header {
@@ -25,75 +30,87 @@
 }
 
 .search-header h2 {
-  margin: 0 0 10px 0;
+  margin: 0 0 12px 0;
   color: var(--text-primary);
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .search-header p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 16px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 /* Features Info Section */
 .features-info {
-  background: var(--bg-primary);
-  border-radius: 12px;
-  padding: 25px;
+  background:  #5891d3;
+  border-radius: 16px;
+  padding: 32px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--border-color);
+  border: 2px solid #174fbe;
 }
 
 .features-info h3 {
-  margin: 0 0 20px 0;
+  margin: 0 0 30px 0;
   color: var(--text-primary);
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 28px;
+  font-weight: 700;
   text-align: center;
+  letter-spacing: -0.3px;
 }
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
   max-width: 100%;
 }
 
 .feature-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 20px;
+  background: #1648d17e;
+  border: 2px solid #0b33b6;
+  border-radius: 12px;
+  padding: 24px;
   text-align: center;
   transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .feature-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-color: var(--accent-color);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  background: #27588a;
+  border-color: #3b82f6;
 }
 
 .feature-icon {
   font-size: 32px;
   margin-bottom: 15px;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
 }
 
 .feature-card h4 {
-  margin: 0 0 10px 0;
+  margin: 0 0 12px 0;
   color: var(--text-primary);
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
 }
 
 .feature-card p {
   margin: 0;
   color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 400;
 }
 
 /* Add to Playlist Modal Styles */
@@ -114,11 +131,12 @@
 
 .track-preview {
   display: flex;
-  gap: 12px;
-  padding: 15px;
-  background: var(--bg-secondary);
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
+  gap: 15px;
+  padding: 18px;
+  background: transparent;
+  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .track-preview-image {
@@ -161,20 +179,22 @@
 }
 
 .playlist-select {
-  padding: 12px 16px;
+  padding: 14px 18px;
   border: 2px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 .playlist-select:focus {
   outline: none;
   border-color: var(--accent-color);
-  box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
 .no-playlists {

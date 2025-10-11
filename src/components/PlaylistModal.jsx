@@ -76,15 +76,18 @@ const PlaylistModal = ({
     }
 
     const playlistData = {
-      ...formData,
       name: formData.name.trim(),
       description: formData.description.trim()
     };
 
-    if (isEditing) {
-      playlistData.id = playlist.id;
+    // Para criação, incluir dados adicionais
+    if (!isEditing) {
+      playlistData.songs = [];
+      playlistData.dateCreated = new Date().toISOString();
+      playlistData.dateModified = new Date().toISOString();
     }
 
+    // O usuarioId será adicionado no hook usePlaylistActions
     onSave(playlistData);
   };
 

@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useUserActions, useEmailActions } from '../hooks/useRedux';
 import { useSelector } from 'react-redux';
 import { selectUser } from '../store/slices/userSlice';
+import { sessionUtils } from '../utils/sessionUtils';
 import './Login.css';
 
 const Login = () => {
-  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
@@ -29,12 +29,6 @@ const Login = () => {
 
   const validateForm = () => {
     const newErrors = {};
-
-    if (!name.trim()) {
-      newErrors.name = 'Nome é obrigatório';
-    } else if (name.trim().length < 2) {
-      newErrors.name = 'Nome deve ter pelo menos 2 caracteres';
-    }
 
     if (!email) {
       newErrors.email = 'Email é obrigatório';
@@ -66,11 +60,10 @@ const Login = () => {
       // Simular autenticação
       await new Promise(resolve => setTimeout(resolve, 1000));
       
-      // Validar credenciais específicas
+      // Credenciais estáticas conforme requisito
       const validCredentials = {
         email: 'admin@nusk.com',
-        password: 'admin123',
-        name: 'Administrador'
+        password: 'admin123'
       };
 
       if (email !== validCredentials.email) {
@@ -80,13 +73,14 @@ const Login = () => {
       if (password !== validCredentials.password) {
         throw new Error('Senha incorreta');
       }
-
-      if (name.trim() !== validCredentials.name) {
-        throw new Error('Nome incorreto');
-      }
+      
+      // Armazenar informações temporárias da sessão no sessionStorage
+      const loginTime = new Date().toISOString();
+      sessionStorage.setItem('lastLogin', loginTime);
+      sessionStorage.setItem('userEmail', email);
       
       // Salvar email no banco de dados local
-      addEmail({ email, name: name.trim() });
+      addEmail({ email, name: 'Administrador' });
       
       // Atualizar último login
       updateLastLogin(email);
@@ -94,8 +88,8 @@ const Login = () => {
       // Login bem-sucedido
       loginSuccess({ 
         email, 
-        name: name.trim(),
-        loginTime: new Date().toISOString()
+        name: 'Administrador',
+        loginTime: loginTime
       });
       
       // Redirecionar para home
@@ -123,20 +117,6 @@ const Login = () => {
           )}
 
           <div className="form-group">
-            <label htmlFor="name">Nome</label>
-            <input
-              type="text"
-              name="name"
-              placeholder="Digite seu nome"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className={errors.name ? 'error' : ''}
-              disabled={isLoading}
-            />
-            {errors.name && <span className="error-message">{errors.name}</span>}
-          </div>
-
-          <div className="form-group">
             <label htmlFor="email">Email</label>
             <input
               type="email"
@@ -155,7 +135,7 @@ const Login = () => {
             <input
               type="password"
               name="password"
-              placeholder="Digite sua senha"
+              placeholder="Digite sua senha (mínimo 6 caracteres)"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className={errors.password ? 'error' : ''}
@@ -177,7 +157,6 @@ const Login = () => {
 
         <div className="login-info">
           <p><strong>Credenciais de teste:</strong></p>
-          <p>Nome: Administrador</p>
           <p>Email: admin@nusk.com</p>
           <p>Senha: admin123</p>
         </div>

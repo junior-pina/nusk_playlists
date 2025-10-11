@@ -85,6 +85,7 @@
 
 .stat-icon {
   font-size: 1rem;
+  color: white !important;
 }
 
 .close-btn {
@@ -105,6 +106,13 @@
 .close-btn:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: scale(1.1);
+}
+
+.close-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: white;
+  stroke-width: 2;
 }
 
 .playlist-view-content {
@@ -251,6 +259,29 @@
   gap: 4px;
   flex-shrink: 0;
   text-align: right;
+  position: relative;
+}
+
+.remove-song-btn {
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  background-color: #ff4757;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.remove-song-btn:hover {
+  opacity: 1;
 }
 
 .song-genre,
@@ -290,6 +321,7 @@
   font-size: 4rem;
   margin-bottom: 16px;
   opacity: 0.5;
+  color: white !important;
 }
 
 .empty-playlist h3 {

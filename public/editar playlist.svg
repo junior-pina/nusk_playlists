@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="40" viewBox="0 0 52 40" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="editGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08CB00" />
+      <stop offset="50%" stop-color="#253900" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="pencilGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEEEEE" />
+      <stop offset="100%" stop-color="#08CB00" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fundo circular -->
+  <circle cx="26" cy="20" r="18" fill="url(#editGradient)" stroke="#253900" stroke-width="2"/>
+  
+  <!-- Lápis -->
+  <path d="M 16 28 L 20 24 L 28 16 L 32 20 L 24 28 L 16 28 Z" fill="url(#pencilGradient)" stroke="#08CB00" stroke-width="1"/>
+  
+  <!-- Ponta do lápis -->
+  <path d="M 28 16 L 32 20 L 34 18 L 30 14 Z" fill="#253900"/>
+  
+  <!-- Linha de edição -->
+  <path d="M 16 28 L 20 24" stroke="#08CB00" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Pontos de edição -->
+  <circle cx="18" cy="26" r="1" fill="#08CB00"/>
+  <circle cx="22" cy="22" r="1" fill="#08CB00"/>
+  <circle cx="26" cy="18" r="1" fill="#08CB00"/>
+</svg>

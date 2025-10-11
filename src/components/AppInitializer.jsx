@@ -23,22 +23,8 @@ const AppInitializer = ({ children }) => {
     // Carregar sessão do usuário
     loadUserFromSession();
     
-    // Se não houver sessão ativa, fazer login automático para desenvolvimento
-    if (!sessionUtils.isAuthenticated()) {
-      console.log('Fazendo login automático para desenvolvimento...');
-      const userData = {
-        email: 'admin@nusk.com',
-        name: 'Administrador',
-        loginTime: new Date().toISOString()
-      };
-      
-      // Salvar sessão
-      sessionUtils.setUserSession(userData);
-      
-      // Atualizar estado do Redux
-      loginSuccess(userData);
-    }
-  }, [loadEmailsFromStorage, loadPlaylistsFromStorage, loadUserFromSession, loginSuccess]);
+    // Removido o login automático para garantir que o usuário seja redirecionado para a página de login
+  }, [loadEmailsFromStorage, loadPlaylistsFromStorage, loadUserFromSession]);
 
   return children;
 };

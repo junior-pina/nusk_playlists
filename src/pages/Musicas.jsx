@@ -6,6 +6,9 @@ import { selectPlaylists } from '../store/slices/playlistsSlice';
 import MusicSearch from '../components/MusicSearch';
 import PlaylistModal from '../components/PlaylistModal';
 import PlaylistSelectionModal from '../components/PlaylistSelectionModal';
+import HomeIcon from '../components/icons/HomeIcon';
+import SearchIcon from '../components/icons/SearchIcon';
+import PlaylistIcon from '../components/icons/PlaylistIcon';
 import './Pages.css';
 import './Musicas.css';
 
@@ -40,13 +43,18 @@ const Musicas = () => {
     <div className="page-container">
       <header className="page-header">
         <div className="header-content">
-          <h1>🔍 Buscar Músicas</h1>
+          <h1>
+            <SearchIcon size={24} color="#ffffff" />
+            <span style={{ marginLeft: '0.5rem' }}>Buscar Músicas</span>
+          </h1>
           <div className="header-actions">
             <button onClick={() => navigate('/home')} className="nav-button">
-              🏠 Home
+              <HomeIcon size={18} color="#ffffff" />
+              <span style={{ marginLeft: '0.5rem' }}>Home</span>
             </button>
             <button onClick={() => navigate('/playlists')} className="nav-button">
-              📋 Playlists
+              <PlaylistIcon size={18} color="#ffffff" />
+              <span style={{ marginLeft: '0.5rem' }}>Playlists</span>
             </button>
             <button onClick={handleLogout} className="logout-button">
               Sair
@@ -74,7 +82,9 @@ const Musicas = () => {
             <h3>Funcionalidades Disponíveis:</h3>
             <div className="features-grid">
               <div className="feature-card">
-                <div className="feature-icon">🔍</div>
+                <div className="feature-icon">
+                  <SearchIcon size={32} color="#4f46e5" />
+                </div>
                 <h4>Busca Avançada</h4>
                 <p>Busque por título, artista, álbum ou use a busca combinada</p>
               </div>

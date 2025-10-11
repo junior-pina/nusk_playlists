@@ -20,7 +20,9 @@ html, body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #f8f9fa;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #8b5cf6 75%, #7c3aed 100%);
+  background-attachment: fixed;
+  background-size: cover;
 }
 
 #root {

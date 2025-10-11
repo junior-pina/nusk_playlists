@@ -9,7 +9,8 @@ const initialState = {
   filters: {
     searchTerm: '',
     sortBy: 'name', // 'name', 'dateCreated', 'dateModified', 'songCount'
-    sortOrder: 'asc' // 'asc', 'desc'
+    sortOrder: 'asc', // 'asc', 'desc'
+    usuarioId: null // Filtro por usuário
   }
 };
 
@@ -40,13 +41,20 @@ const playlistsSlice = createSlice({
       state.error = null;
     },
     
+    // Carregar playlists
+    setPlaylists: (state, action) => {
+      state.playlists = action.payload;
+      state.isLoading = false;
+    },
+    
     // CRUD de playlists
     createPlaylist: (state, action) => {
       const newPlaylist = {
         id: nanoid(),
         name: action.payload.name,
         description: action.payload.description || '',
-        songs: [],
+        usuarioId: action.payload.usuarioId,
+        musicas: [],
         dateCreated: new Date().toISOString(),
         dateModified: new Date().toISOString(),
         coverImage: action.payload.coverImage || null,
@@ -75,7 +83,7 @@ const playlistsSlice = createSlice({
     },
     
     deletePlaylist: (state, action) => {
-      const playlistId = action.payload;
+      const playlistId = action.payload.playlistId || action.payload;
       state.playlists = state.playlists.filter(p => p.id !== playlistId);
       // Limpar currentPlaylist se for a que foi deletada
       if (state.currentPlaylist && state.currentPlaylist.id === playlistId) {
@@ -96,14 +104,19 @@ const playlistsSlice = createSlice({
     
     // Gerenciamento de músicas na playlist
     addSongToPlaylist: (state, action) => {
-      const { playlistId, song } = action.payload;
-      const playlist = state.playlists.find(p => p.id === playlistId);
+      const { playlistId, musica, usuarioId } = action.payload;
+      const playlist = state.playlists.find(p => p.id === playlistId && p.usuarioId === usuarioId);
       if (playlist) {
+        // Verificar se a playlist tem a propriedade songs, se não, criar
+        if (!playlist.songs) {
+          playlist.songs = [];
+        }
+        
         // Verificar se a música já existe na playlist
-        const songExists = playlist.songs.some(s => s.id === song.id);
+        const songExists = playlist.songs.some(s => s.id === musica.id);
         if (!songExists) {
           playlist.songs.push({
-            ...song,
+            ...musica,
             addedAt: new Date().toISOString()
           });
           playlist.dateModified = new Date().toISOString();
@@ -118,10 +131,14 @@ const playlistsSlice = createSlice({
     },
     
     removeSongFromPlaylist: (state, action) => {
-      const { playlistId, songId } = action.payload;
+      const { playlistId, songId, musicaId } = action.payload;
+      const idToRemove = songId || musicaId;
       const playlist = state.playlists.find(p => p.id === playlistId);
-      if (playlist) {
-        playlist.songs = playlist.songs.filter(s => s.id !== songId);
+      if (playlist && playlist.songs) {
+        console.log('Removendo música com ID:', idToRemove, 'da playlist:', playlistId);
+        console.log('Músicas antes:', playlist.songs.length);
+        playlist.songs = playlist.songs.filter(s => s.id !== idToRemove);
+        console.log('Músicas depois:', playlist.songs.length);
         playlist.dateModified = new Date().toISOString();
         savePlaylistsToStorage(state.playlists);
         
@@ -199,8 +216,15 @@ export const {
 } = playlistsSlice.actions;
 
 // Seletores
-export const selectPlaylists = (state) => state.playlists.playlists;
-export const selectCurrentPlaylist = (state) => state.playlists.currentPlaylist;
+export const selectPlaylists = (state) => {
+  const userEmail = state.user.userEmail;
+  return state.playlists.playlists.filter(playlist => playlist.usuarioId === userEmail);
+};
+export const selectCurrentPlaylist = (state) => {
+  const userEmail = state.user.userEmail;
+  const currentPlaylist = state.playlists.currentPlaylist;
+  return currentPlaylist && currentPlaylist.usuarioId === userEmail ? currentPlaylist : null;
+};
 export const selectPlaylistsLoading = (state) => state.playlists.isLoading;
 export const selectPlaylistsError = (state) => state.playlists.error;
 export const selectPlaylistsFilters = (state) => state.playlists.filters;

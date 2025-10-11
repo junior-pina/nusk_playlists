@@ -86,30 +86,8 @@ export const useEmailActions = () => {
   };
 };
 
-// Hook para ações das playlists
-export const usePlaylistActions = () => {
-  const dispatch = useAppDispatch();
-  
-  return {
-    createPlaylist: useCallback((playlistData) => dispatch({ type: 'playlists/createPlaylist', payload: playlistData }), [dispatch]),
-    updatePlaylist: useCallback((id, updates) => dispatch({ type: 'playlists/updatePlaylist', payload: { id, updates } }), [dispatch]),
-    deletePlaylist: useCallback((id) => dispatch({ type: 'playlists/deletePlaylist', payload: id }), [dispatch]),
-    setCurrentPlaylist: useCallback((id) => dispatch({ type: 'playlists/setCurrentPlaylist', payload: id }), [dispatch]),
-    clearCurrentPlaylist: useCallback(() => dispatch({ type: 'playlists/clearCurrentPlaylist' }), [dispatch]),
-    addSongToPlaylist: useCallback((playlistId, song) => dispatch({ type: 'playlists/addSongToPlaylist', payload: { playlistId, song } }), [dispatch]),
-    removeSongFromPlaylist: useCallback((playlistId, songId) => dispatch({ type: 'playlists/removeSongFromPlaylist', payload: { playlistId, songId } }), [dispatch]),
-    reorderSongsInPlaylist: useCallback((playlistId, fromIndex, toIndex) => dispatch({ type: 'playlists/reorderSongsInPlaylist', payload: { playlistId, fromIndex, toIndex } }), [dispatch]),
-    setSearchTerm: useCallback((term) => dispatch({ type: 'playlists/setSearchTerm', payload: term }), [dispatch]),
-    setSortBy: useCallback((sortBy) => dispatch({ type: 'playlists/setSortBy', payload: sortBy }), [dispatch]),
-    setSortOrder: useCallback((order) => dispatch({ type: 'playlists/setSortOrder', payload: order }), [dispatch]),
-    clearFilters: useCallback(() => dispatch({ type: 'playlists/clearFilters' }), [dispatch]),
-    loadPlaylistsFromStorage: useCallback(() => {
-      const playlists = localStorageUtils.loadPlaylists();
-      console.log('Carregando playlists do localStorage:', playlists);
-      dispatch({ type: 'playlists/loadPlaylistsFromStorage', payload: playlists });
-    }, [dispatch])
-  };
-};
+// Hook para ações das playlists (versão antiga - removida para evitar duplicação)
+// Este hook foi substituído pela versão mais abaixo que inclui o userEmail
 
 // Hook para ações das músicas
 export const useMusicActions = () => {
@@ -181,6 +159,60 @@ export const useApiMusicActions = () => {
     
     // Histórico
     clearSearchHistory: useCallback(() => dispatch(clearSearchHistory()), [dispatch])
+  };
+};
+
+// Hook para ações de playlists
+export const usePlaylistActions = () => {
+  const dispatch = useAppDispatch();
+  const { userEmail } = useSelector(state => state.user);
+  
+  return {
+    // Carregar playlists do localStorage
+    loadPlaylistsFromStorage: useCallback(() => {
+      const playlists = localStorageUtils.loadPlaylists();
+      dispatch({ type: 'playlists/setPlaylists', payload: playlists });
+    }, [dispatch]),
+    
+    // Criar nova playlist
+    createPlaylist: useCallback((playlistData) => {
+      dispatch({ 
+        type: 'playlists/createPlaylist', 
+        payload: { ...playlistData, usuarioId: userEmail } 
+      });
+    }, [dispatch, userEmail]),
+    
+    // Atualizar playlist existente
+    updatePlaylist: useCallback((id, updates) => {
+      dispatch({ 
+        type: 'playlists/updatePlaylist', 
+        payload: { id, updates, usuarioId: userEmail } 
+      });
+    }, [dispatch, userEmail]),
+    
+    // Excluir playlist
+    deletePlaylist: useCallback((playlistId) => {
+      dispatch({ 
+        type: 'playlists/deletePlaylist', 
+        payload: { playlistId, usuarioId: userEmail } 
+      });
+    }, [dispatch, userEmail]),
+    
+    // Adicionar música à playlist
+    addSongToPlaylist: useCallback((playlistId, musica) => {
+      dispatch({ 
+        type: 'playlists/addSongToPlaylist', 
+        payload: { playlistId, musica, usuarioId: userEmail } 
+      });
+    }, [dispatch, userEmail]),
+    
+    // Remover música da playlist
+    removeSongFromPlaylist: useCallback((playlistId, musicaId) => {
+      dispatch({ 
+        type: 'playlists/removeSongFromPlaylist', 
+        payload: { playlistId, musicaId, usuarioId: userEmail } 
+      });
+    }, [dispatch, userEmail])
   };
 };
 

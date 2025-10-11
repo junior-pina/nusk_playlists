@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="40" viewBox="0 0 52 40" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="eyeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08CB00" />
+      <stop offset="50%" stop-color="#253900" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="pupilGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="100%" stop-color="#253900" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fundo circular -->
+  <circle cx="26" cy="20" r="18" fill="url(#eyeGradient)" stroke="#253900" stroke-width="2"/>
+  
+  <!-- Formato do olho -->
+  <ellipse cx="26" cy="20" rx="12" ry="8" fill="#EEEEEE" stroke="#08CB00" stroke-width="1"/>
+  
+  <!-- Pupila -->
+  <circle cx="26" cy="20" r="5" fill="url(#pupilGradient)"/>
+  
+  <!-- Brilho no olho -->
+  <circle cx="28" cy="18" r="2" fill="white" opacity="0.8"/>
+  
+  <!-- Reflexo menor -->
+  <circle cx="24" cy="22" r="1" fill="white" opacity="0.6"/>
+</svg>

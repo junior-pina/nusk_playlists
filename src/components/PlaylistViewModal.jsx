@@ -1,9 +1,14 @@
-import React from 'react';
-import { usePlayerActions } from '../hooks/useRedux';
+import React, { useState, useCallback } from 'react';
+import { usePlayerActions, usePlaylistActions, useMusicActions } from '../hooks/useRedux';
+import PlaylistSelectionModal from './PlaylistSelectionModal';
 import './PlaylistViewModal.css';
 
 const PlaylistViewModal = ({ isOpen, onClose, playlist }) => {
   const { playTrack, fetchTrackPreview } = usePlayerActions();
+  const { updatePlaylist, removeSongFromPlaylist } = usePlaylistActions();
+  const { setSelectedTrack } = useMusicActions();
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [selectedSong, setSelectedSong] = useState(null);
   
   if (!isOpen || !playlist) return null;
 
@@ -54,6 +59,18 @@ const PlaylistViewModal = ({ isOpen, onClose, playlist }) => {
     if (e.target === e.currentTarget) {
       onClose();
     }
+  };
+  
+  const handleRemoveSong = (index) => {
+    if (window.confirm('Tem certeza que deseja remover esta música da playlist?')) {
+      const song = playlist.songs[index];
+      removeSongFromPlaylist(playlist.id, song.id);
+    }
+  };
+  
+  const handleAddSong = (song) => {
+    setSelectedSong(song);
+    setIsAddModalOpen(true);
   };
 
   return (
@@ -143,6 +160,19 @@ const PlaylistViewModal = ({ isOpen, onClose, playlist }) => {
                           Adicionada em {formatDate(song.addedAt)}
                         </span>
                       )}
+                      <button 
+                        className="remove-song-btn"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRemoveSong(index);
+                        }}
+                        title="Remover música da playlist"
+                      >
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <line x1="18" y1="6" x2="6" y2="18"/>
+                          <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                      </button>
                     </div>
                   </div>
                 ))}

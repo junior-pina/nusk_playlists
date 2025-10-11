@@ -1,0 +1,260 @@
+# Documentação do Projeto Nusk Playlists
+
+## 1. Sistema de Login e Autenticação
+
+O sistema de login utiliza um mecanismo simples baseado em `sessionStorage` para manter o usuário autenticado:
+
+- **Login.jsx**: Implementa o formulário de login com validação de email e senha
+- **sessionUtils.js**: Gerencia o armazenamento e recuperação da sessão do usuário
+
+O processo funciona assim:
+1. Usuário insere email e senha
+2. Após validação, os dados são armazenados no `sessionStorage`
+3. O usuário é redirecionado para a página inicial
+
+Trecho de código relevante (Login.jsx):
+```jsx
+const handleSubmit = (e) => {
+  e.preventDefault();
+  
+  // Validação básica
+  if (!email || !password) {
+    setError('Por favor, preencha todos os campos');
+    return;
+  }
+  
+  if (!validateEmail(email)) {
+    setError('Por favor, insira um email válido');
+    return;
+  }
+  
+  // Login bem-sucedido
+  const userData = { email, name: email.split('@')[0] };
+  saveUserSession(userData);
+  navigate('/');
+};
+```
+
+## 2. Rotas Protegidas
+
+O sistema de rotas protegidas garante que apenas usuários autenticados possam acessar determinadas páginas:
+
+- **PrivateRoute.jsx**: Componente que verifica se o usuário está autenticado
+- **App.jsx**: Define as rotas da aplicação, usando PrivateRoute para proteger páginas específicas
+
+O mecanismo funciona assim:
+1. Quando um usuário tenta acessar uma rota protegida, o componente PrivateRoute verifica se existe uma sessão ativa
+2. Se não existir, o usuário é redirecionado para a página de login
+3. Se existir, o usuário pode acessar a página normalmente
+
+Trecho de código relevante (PrivateRoute.jsx):
+```jsx
+const PrivateRoute = ({ children }) => {
+  const { user } = useUserSession();
+  const location = useLocation();
+
+  if (!user) {
+    // Redireciona para o login se não houver usuário autenticado
+    return <Navigate to="/login" state={{ from: location }} replace />;
+  }
+
+  return children;
+};
+```
+
+## 3. CRUD de Playlists
+
+O sistema de gerenciamento de playlists implementa operações completas de CRUD (Criar, Ler, Atualizar, Deletar):
+
+- **playlistsSlice.js**: Contém toda a lógica de manipulação de playlists usando Redux
+- **Playlists.jsx**: Interface para visualizar e gerenciar playlists
+- **PlaylistModal.jsx**: Modal para criar e editar playlists
+
+Funcionalidades principais:
+1. Criação de playlists com nome, descrição e imagem
+2. Visualização de playlists com filtro por usuário (cada usuário vê apenas suas próprias playlists)
+3. Edição de informações da playlist
+4. Exclusão de playlists com confirmação
+5. Adição e remoção de músicas das playlists
+
+Trecho de código relevante (playlistsSlice.js):
+```javascript
+// Criação de uma nova playlist
+createPlaylist: (state, action) => {
+  const newPlaylist = {
+    id: uuidv4(),
+    name: action.payload.name,
+    description: action.payload.description || '',
+    coverUrl: action.payload.coverUrl || '/default-album.svg',
+    songs: [],
+    createdAt: new Date().toISOString(),
+    userId: action.payload.userId
+  };
+  
+  state.playlists.push(newPlaylist);
+  savePlaylists(state.playlists);
+},
+
+// Exclusão de uma playlist
+deletePlaylist: (state, action) => {
+  state.playlists = state.playlists.filter(
+    playlist => playlist.id !== action.payload
+  );
+  savePlaylists(state.playlists);
+}
+```
+
+## 4. Integração com API TheAudioDB
+
+A aplicação se integra com a API TheAudioDB para buscar informações sobre artistas e músicas:
+
+- **audioDbService.js**: Serviço que encapsula as chamadas à API externa
+- **MusicSearch.jsx**: Componente que utiliza o serviço para buscar e exibir resultados
+
+Funcionamento:
+1. O usuário digita o termo de busca (artista ou música)
+2. A aplicação faz requisições à API TheAudioDB
+3. Os resultados são exibidos em cards com imagens, títulos e informações adicionais
+4. O usuário pode adicionar músicas encontradas às suas playlists
+
+Trecho de código relevante (audioDbService.js):
+```javascript
+export const searchArtist = async (artistName) => {
+  try {
+    const response = await fetch(
+      `https://theaudiodb.com/api/v1/json/${API_KEY}/search.php?s=${encodeURIComponent(artistName)}`
+    );
+    
+    if (!response.ok) {
+      throw new Error('Falha na busca do artista');
+    }
+    
+    const data = await response.json();
+    return data.artists || [];
+  } catch (error) {
+    console.error('Erro ao buscar artista:', error);
+    throw error;
+  }
+};
+```
+
+## 5. Gerenciamento de Estado (Redux)
+
+O Redux é utilizado para gerenciar o estado global da aplicação:
+
+- **index.js (store)**: Configura a store Redux com os reducers
+- **slices/**: Contém os slices para diferentes partes do estado (playlists, usuário, etc.)
+- **useRedux.js**: Hooks personalizados para facilitar o acesso ao estado e dispatch
+
+Benefícios:
+1. Estado centralizado e previsível
+2. Sincronização automática com localStorage para persistência
+3. Separação clara entre lógica de negócio e componentes de UI
+
+Trecho de código relevante (index.js - store):
+```javascript
+import { configureStore } from '@reduxjs/toolkit';
+import playlistsReducer from './slices/playlistsSlice';
+import userReducer from './slices/userSlice';
+
+export const store = configureStore({
+  reducer: {
+    playlists: playlistsReducer,
+    user: userReducer
+  }
+});
+```
+
+## 6. Filtros e Busca
+
+O sistema implementa filtros e busca em tempo real:
+
+- **MusicSearch.jsx**: Busca músicas e artistas na API externa
+- **Playlists.jsx**: Filtra playlists por nome e outros critérios
+- **useDebounce.js**: Hook para otimizar as buscas, evitando chamadas excessivas à API
+
+Características:
+1. Busca em tempo real com debounce para melhor performance
+2. Filtros combinados (por nome, artista, etc.)
+3. Feedback visual durante o carregamento dos resultados
+
+Trecho de código relevante (useDebounce.js):
+```javascript
+import { useState, useEffect } from 'react';
+
+function useDebounce(value, delay) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    // Configura o timer para atualizar o valor após o delay
+    const handler = setTimeout(() => {
+      setDebouncedValue(value);
+    }, delay);
+
+    // Limpa o timer se o valor mudar antes do delay
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [value, delay]);
+
+  return debouncedValue;
+}
+
+export default useDebounce;
+```
+
+## 7. Interface e Componentes Reutilizáveis
+
+A interface foi construída com foco na experiência do usuário e reutilização de componentes:
+
+- **PlaylistCard.jsx**: Card para exibir playlists de forma consistente
+- **LoadingSpinner.jsx**: Componente de loading reutilizável
+- **ErrorMessage.jsx**: Exibição padronizada de mensagens de erro
+- **ConfirmModal.jsx**: Modal de confirmação para ações importantes
+
+Características:
+1. Design responsivo que se adapta a diferentes tamanhos de tela
+2. Feedback visual para ações do usuário (loading, sucesso, erro)
+3. Componentes modulares que podem ser reutilizados em diferentes partes da aplicação
+
+Trecho de código relevante (PlaylistCard.jsx):
+```jsx
+const PlaylistCard = ({ playlist, onEdit, onDelete, onView }) => {
+  return (
+    <div className="playlist-card">
+      <div className="playlist-cover">
+        <img src={playlist.coverUrl || '/default-album.svg'} alt={playlist.name} />
+      </div>
+      <div className="playlist-info">
+        <h3>{playlist.name}</h3>
+        <p>{playlist.description}</p>
+        <p className="song-count">{playlist.songs.length} músicas</p>
+      </div>
+      <div className="playlist-actions">
+        <button onClick={() => onView(playlist)} className="view-btn">
+          <ViewIcon />
+        </button>
+        <button onClick={() => onEdit(playlist)} className="edit-btn">
+          <EditIcon />
+        </button>
+        <button onClick={() => onDelete(playlist.id)} className="delete-btn">
+          <DeleteIcon />
+        </button>
+      </div>
+    </div>
+  );
+};
+```
+
+## Conclusão
+
+O projeto Nusk Playlists demonstra a aplicação de diversos conceitos importantes de desenvolvimento web moderno:
+
+1. Autenticação e controle de acesso
+2. Gerenciamento de estado global com Redux
+3. Integração com APIs externas
+4. Persistência de dados no navegador
+5. Componentização e reutilização de código
+6. Experiência do usuário com feedback visual
+
+A estrutura modular e bem organizada facilita a manutenção e expansão do projeto, seguindo boas práticas de desenvolvimento front-end.

@@ -12,6 +12,11 @@ import PlaylistCard from '../components/PlaylistCard';
 import PlaylistModal from '../components/PlaylistModal';
 import PlaylistViewModal from '../components/PlaylistViewModal';
 import ConfirmModal from '../components/ConfirmModal';
+import HomeIcon from '../components/icons/HomeIcon';
+import SearchIcon from '../components/icons/SearchIcon';
+import PlaylistIcon from '../components/icons/PlaylistIcon';
+import SortAscIcon from '../components/icons/SortAscIcon';
+import SortDescIcon from '../components/icons/SortDescIcon';
 import './Pages.css';
 import './Playlists.css';
 
@@ -43,7 +48,10 @@ const Playlists = () => {
   const [sortBy, setSortBy] = useState('updatedAt'); // 'name', 'createdAt', 'updatedAt', 'musicCount'
   const [sortOrder, setSortOrder] = useState('desc'); // 'asc', 'desc'
 
-  // As playlists agora são carregadas globalmente no AppInitializer
+  useEffect(() => {
+    // Carregar playlists do usuário
+    loadPlaylistsFromStorage();
+  }, [loadPlaylistsFromStorage]);
 
   const handleLogout = () => {
     logout();
@@ -77,7 +85,7 @@ const Playlists = () => {
   const handleSaveEditPlaylist = async (playlistData) => {
     setIsProcessing(true);
     try {
-      await updatePlaylist(playlistData);
+      await updatePlaylist(selectedPlaylist.id, playlistData);
       setIsEditModalOpen(false);
       setSelectedPlaylist(null);
     } catch (error) {
@@ -154,16 +162,21 @@ const Playlists = () => {
   }, [playlists, searchTerm, sortBy, sortOrder]);
 
   return (
-    <div className="page-container">
+    <div className="page-container playlists-page">
       <header className="page-header">
         <div className="header-content">
-          <h1>📋 Minhas Playlists</h1>
+          <h1>
+            <PlaylistIcon size={24} color="#ffffff" />
+            <span style={{ marginLeft: '0.5rem' }}>Minhas Playlists</span>
+          </h1>
           <div className="header-actions">
             <button onClick={() => navigate('/home')} className="nav-button">
-              🏠 Home
+              <HomeIcon size={18} color="#ffffff" />
+              <span style={{ marginLeft: '0.5rem' }}>Home</span>
             </button>
             <button onClick={() => navigate('/musicas')} className="nav-button">
-              🔍 Músicas
+              <SearchIcon size={18} color="#ffffff" />
+              <span style={{ marginLeft: '0.5rem' }}>Músicas</span>
             </button>
             <button onClick={handleLogout} className="logout-button">
               Sair
@@ -208,7 +221,7 @@ const Playlists = () => {
                 </svg>
                 <input
                   type="text"
-                  placeholder="Buscar playlists..."
+                  placeholder="   Buscar playlists..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   className="search-input"
@@ -243,13 +256,11 @@ const Playlists = () => {
                   onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
                   title={sortOrder === 'asc' ? 'Crescente' : 'Decrescente'}
                 >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    {sortOrder === 'asc' ? (
-                      <path d="m3 16 4 4 4-4M7 20V4"/>
-                    ) : (
-                      <path d="m3 8 4-4 4 4M7 4v16"/>
-                    )}
-                  </svg>
+                  {sortOrder === 'asc' ? (
+                    <SortAscIcon size={20} color="currentColor" />
+                  ) : (
+                    <SortDescIcon size={20} color="currentColor" />
+                  )}
                 </button>
               </div>
             </div>

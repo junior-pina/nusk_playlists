@@ -14,7 +14,7 @@
 
 /* Modal Content */
 .playlist-selection-modal {
-  background: white;
+  background: rgb(125, 152, 211);
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   max-width: 500px;
@@ -72,15 +72,16 @@
 .selected-track-info {
   margin-bottom: 20px;
   padding: 15px;
-  background: #f8f9fa;
+  background: transparent;
   border-radius: 8px;
   border-left: 4px solid #007bff;
 }
 
 .selected-track-info h4 {
   margin: 0 0 10px 0;
-  color: #333;
+  color: #000000;
   font-size: 1rem;
+  font-weight: 600;
 }
 
 .track-preview {
@@ -106,6 +107,7 @@
   color: #333;
   margin: 0 0 4px 0;
   font-size: 0.95rem;
+  display: block;
 }
 
 .track-preview-artist,
@@ -118,15 +120,16 @@
 /* Playlist Selection */
 .playlist-selection h4 {
   margin: 0 0 15px 0;
-  color: #333;
+  color: #000000;
   font-size: 1rem;
+  font-weight: 600;
 }
 
 .playlists-list {
   max-height: 250px;
   overflow-y: auto;
   margin-bottom: 15px;
-  border: 1px solid #e0e0e0;
+  border: 1px solid #1d5183;
   border-radius: 8px;
 }
 
@@ -135,7 +138,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 15px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #1570e7;
   cursor: pointer;
   transition: background-color 0.2s;
 }
@@ -145,11 +148,11 @@
 }
 
 .playlist-option:hover {
-  background-color: #f8f9fa;
+  background-color: #f8faf8;
 }
 
 .playlist-option.selected {
-  background-color: #e3f2fd;
+  background-color: #165683;
   border-color: #2196f3;
 }
 

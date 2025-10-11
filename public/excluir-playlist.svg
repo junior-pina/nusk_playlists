@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="52" height="40" viewBox="0 0 52 40" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="deleteGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#08CB00" />
+      <stop offset="50%" stop-color="#253900" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <linearGradient id="trashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEEEEE" />
+      <stop offset="100%" stop-color="#08CB00" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fundo circular -->
+  <circle cx="26" cy="20" r="18" fill="url(#deleteGradient)" stroke="#253900" stroke-width="2"/>
+  
+  <!-- Corpo da lixeira -->
+  <rect x="18" y="16" width="16" height="18" rx="2" fill="url(#trashGradient)" stroke="#DC2626" stroke-width="1"/>
+  
+  <!-- Tampa da lixeira -->
+  <rect x="16" y="13" width="20" height="3" rx="1.5" fill="url(#trashGradient)" stroke="#DC2626" stroke-width="1"/>
+  
+  <!-- Alça da tampa -->
+  <rect x="22" y="10" width="8" height="3" rx="1.5" fill="none" stroke="#DC2626" stroke-width="1.5"/>
+  
+  <!-- Linhas da lixeira -->
+  <line x1="22" y1="20" x2="22" y2="30" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="26" y1="20" x2="26" y2="30" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="30" y1="20" x2="30" y2="30" stroke="#DC2626" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

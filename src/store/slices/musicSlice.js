@@ -12,10 +12,32 @@ const LOADING_STATES = {
 // Thunks assíncronos para busca de músicas
 export const searchTracksByTitle = createAsyncThunk(
   'music/searchTracksByTitle',
-  async (title, { rejectWithValue }) => {
+  async (title, { rejectWithValue, dispatch }) => {
     try {
-      const tracks = await audioDbService.searchTracksByTitle(title);
-      return { tracks, searchTerm: title, searchType: 'title' };
+      // Configuração para busca em tempo real
+      const realTimeOptions = {
+        enablePolling: true,
+        pollingId: `search_tracks_${title}`,
+        onUpdate: (freshData) => {
+          if (freshData && freshData.track) {
+            // Atualiza o estado com os novos dados
+            dispatch(updateSearchResults({
+              tracks: freshData.track.map(track => audioDbService.normalizeTrack(track)),
+              searchTerm: title,
+              searchType: 'title',
+              isRealTimeUpdate: true
+            }));
+          }
+        }
+      };
+      
+      const result = await audioDbService.searchTracksByTitle(title, realTimeOptions);
+      return { 
+        tracks: result.tracks, 
+        searchTerm: title, 
+        searchType: 'title',
+        realTimeId: result.realTimeId
+      };
     } catch (error) {
       return rejectWithValue(error.message);
     }
@@ -171,7 +193,11 @@ const initialState = {
   // Erros
   error: null,
   searchError: null,
-  detailsError: null
+  detailsError: null,
+  
+  // Dados para atualizações em tempo real
+  isRealTimeUpdate: false,
+  lastUpdated: null
 };
 
 // Slice
@@ -187,6 +213,16 @@ const musicSlice = createSlice({
       state.searchStatus = LOADING_STATES.IDLE;
       state.error = null;
       state.searchError = null;
+    },
+    
+    // Atualizar resultados de busca em tempo real
+    updateSearchResults: (state, action) => {
+      const { tracks, searchTerm, searchType, isRealTimeUpdate } = action.payload;
+      if (state.lastSearchTerm === searchTerm && state.lastSearchType === searchType) {
+        state.tracks = tracks;
+        state.lastUpdated = new Date().toISOString();
+        state.isRealTimeUpdate = isRealTimeUpdate || false;
+      }
     },
     
     // Limpar detalhes selecionados
@@ -604,5 +640,9 @@ export const selectPaginatedTracks = (state) => {
     totalPages: Math.ceil(filteredTracks.length / itemsPerPage)
   };
 };
+
+// Seletores para atualizações em tempo real
+export const selectIsRealTimeUpdate = (state) => state.music.isRealTimeUpdate;
+export const selectLastUpdated = (state) => state.music.lastUpdated;
 
 export default musicSlice.reducer;

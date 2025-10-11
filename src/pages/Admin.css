@@ -9,7 +9,7 @@
   text-align: center;
   margin-bottom: 30px;
   padding: 20px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1d4ed8 100%);
   color: white;
   border-radius: 10px;
 }
@@ -54,7 +54,7 @@
   border-radius: 10px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   text-align: center;
-  border-left: 4px solid #667eea;
+  border-left: 4px solid #3b82f6;
 }
 
 .stat-card h3 {
@@ -66,7 +66,7 @@
 .stat-number {
   font-size: 3rem;
   font-weight: bold;
-  color: #667eea;
+  color: #3b82f6;
   margin-bottom: 10px;
 }
 
@@ -128,7 +128,7 @@
 .admin-section h2 {
   margin: 0 0 20px 0;
   color: #333;
-  border-bottom: 2px solid #667eea;
+  border-bottom: 2px solid #3b82f6;
   padding-bottom: 10px;
 }
 

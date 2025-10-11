@@ -5,22 +5,25 @@
 
   color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #8b5cf6 75%, #7c3aed 100%);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Variáveis CSS para temas */
+  /* Cores principais - esquema muito claro */
   --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --border-color: #e0e0e0;
-  --accent-color: #8B4513;
-  --accent-color-dark: #6B3410;
-  --accent-color-rgb: 139, 69, 19;
+  --bg-secondary: #fafbfc;
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --border-color: #d1d5db;
+  --accent-color: #3b82f6;
+  --accent-color-dark: #4f46e5;
+  --accent-color-rgb: 99, 102, 241;
+  
+  /* Gradiente de fundo muito claro */
+  --bg-gradient: linear-gradient(135deg, #ffffff 0%, #f9fafb 100%);
 }
 
 a {
@@ -38,6 +41,8 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  background: #ffffff;
+  color: var(--text-primary);
 }
 
 h1 {
@@ -52,7 +57,7 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: #1a1a1a;
+  background-color: #1e293b;
   cursor: pointer;
   transition: border-color 0.25s;
 }
@@ -67,17 +72,17 @@ button:focus-visible {
 @media (prefers-color-scheme: light) {
   :root {
     color: #213547;
-    background-color: #ffffff;
+    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 25%, #8b5cf6 75%, #7c3aed 100%);
     
     /* Variáveis CSS para modo claro */
-    --bg-primary: #ffffff;
-    --bg-secondary: #f8f9fa;
-    --text-primary: #333333;
-    --text-secondary: #666666;
-    --border-color: #e0e0e0;
-    --accent-color: #8B4513;
-    --accent-color-dark: #6B3410;
-    --accent-color-rgb: 139, 69, 19;
+    --bg-primary: #1e293b;
+    --bg-secondary: #8b5cf6;
+  --text-primary: #EEEEEE;
+  --text-secondary: #C32FAI;
+  --border-color: #8b5cf6;
+  --accent-color: #8b5cf6;
+    --accent-color-dark: #4050E3;
+    --accent-color-rgb: 33, 217, 26;
   }
   a:hover {
     color: #747bff;
@@ -90,13 +95,13 @@ button:focus-visible {
 @media (prefers-color-scheme: dark) {
   :root {
     /* Variáveis CSS para modo escuro */
-    --bg-primary: #1a1a1a;
-    --bg-secondary: #2d2d2d;
-    --text-primary: #ffffff;
-    --text-secondary: #cccccc;
-    --border-color: #404040;
-    --accent-color: #CD853F;
-    --accent-color-dark: #8B4513;
-    --accent-color-rgb: 205, 133, 63;
+    --bg-primary: #1e293b;
+    --bg-secondary: #8b5cf6;
+  --text-primary: #EEEEEE;
+  --text-secondary: #C32FAI;
+  --border-color: #8b5cf6;
+  --accent-color: #8b5cf6;
+    --accent-color-dark: #4050E3;
+    --accent-color-rgb: 33, 217, 26;
   }
 }
